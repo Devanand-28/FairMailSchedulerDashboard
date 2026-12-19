@@ -1,0 +1,17 @@
+{
+  "name": "fair-mail-scheduler-server",
+  "version": "1.0.0",
+  "description": "Backend API and workers for the Fair Multi-Tenant Background Mail Scheduler",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "node --watch src/index.js",
+    "worker": "node src/worker/worker.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.1",
+    "mongoose": "^8.8.0"
+  }
+}

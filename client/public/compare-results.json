@@ -1,0 +1,34 @@
+{
+  "mode": "simulation",
+  "workers": 3,
+  "generatedAt": "2026-12-19T06:10:23.387Z",
+  "results": [
+    {
+      "scheduler": "FIFO",
+      "avgWaitMs": 6874,
+      "maxWaitMs": 11870,
+      "smallAvgWaitMs": 11261,
+      "fairnessIndex": 0.8952,
+      "deadlocks": 0,
+      "completed": 30
+    },
+    {
+      "scheduler": "Priority",
+      "avgWaitMs": 6874,
+      "maxWaitMs": 11870,
+      "smallAvgWaitMs": 11261,
+      "fairnessIndex": 0.8952,
+      "deadlocks": 0,
+      "completed": 30
+    },
+    {
+      "scheduler": "HRRN",
+      "avgWaitMs": 4299,
+      "maxWaitMs": 11010,
+      "smallAvgWaitMs": 1724,
+      "fairnessIndex": 0.7321,
+      "deadlocks": 0,
+      "completed": 30
+    }
+  ]
+}

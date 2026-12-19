@@ -1,0 +1,72 @@
+services:
+  mongo:
+    image: mongo:7
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+    healthcheck:
+      test: ["CMD", "mongosh", "--eval", "db.adminCommand('ping')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  server:
+    build: ./server
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    environment:
+      PORT: 5000
+      MONGO_URI: mongodb://mongo:27017/fair-mail-scheduler
+      EMAIL_API_RATE_LIMIT: 5
+      EMAIL_API_FAILURE_RATE: 0.2
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  worker-1:
+    build: ./server
+    command: ["node", "src/worker/worker.js"]
+    restart: unless-stopped
+    environment:
+      WORKER_ID: worker-1
+      SCHEDULER_MODE: ${SCHEDULER_MODE:-hrrn}
+      MONGO_URI: mongodb://mongo:27017/fair-mail-scheduler
+      EMAIL_API_RATE_LIMIT: 5
+      EMAIL_API_FAILURE_RATE: 0.2
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  worker-2:
+    build: ./server
+    command: ["node", "src/worker/worker.js"]
+    restart: unless-stopped
+    environment:
+      WORKER_ID: worker-2
+      SCHEDULER_MODE: ${SCHEDULER_MODE:-hrrn}
+      MONGO_URI: mongodb://mongo:27017/fair-mail-scheduler
+      EMAIL_API_RATE_LIMIT: 5
+      EMAIL_API_FAILURE_RATE: 0.2
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+  worker-3:
+    build: ./server
+    command: ["node", "src/worker/worker.js"]
+    restart: unless-stopped
+    environment:
+      WORKER_ID: worker-3
+      SCHEDULER_MODE: ${SCHEDULER_MODE:-hrrn}
+      MONGO_URI: mongodb://mongo:27017/fair-mail-scheduler
+      EMAIL_API_RATE_LIMIT: 5
+      EMAIL_API_FAILURE_RATE: 0.2
+    depends_on:
+      mongo:
+        condition: service_healthy
+
+volumes:
+  mongo_data:
